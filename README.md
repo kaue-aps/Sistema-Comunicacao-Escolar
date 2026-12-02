@@ -20,7 +20,7 @@
 professores e a instituição de ensino?"*
 
 **Descrição:**  
-XXXXXXXXXXXXXXX
+O projeto consiste na modelagem completa de um banco de dados relacional para um **ecossistema de comunicação universitária**. O sistema visa centralizar e padronizar o fluxo de informações entre estudantes, docentes e setores institucionais (coordenações de curso, centros acadêmicos e direção), reunindo em um único canal oficial comunicados, alterações de rotina, materiais de aula, entregáveis e um fórum estruturado de dúvidas por turma.
 
 **Objetivos Específicos:**
 * Extrair os requisitos de informação do domínio escolhido;
@@ -32,7 +32,12 @@ XXXXXXXXXXXXXXX
 
 ## 📌 Contexto e Escopo do Domínio
 
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Na maioria das universidades, a divulgação de avisos, materiais didáticos, prazos de avaliações e mudanças na rotina acadêmica costuma ocorrer de maneira espalhada entre e-mails, grupos de Whatsapp, Instagram e diferentes ambientes virtuais. Essa fragmentação faz com que estudantes percam prazos importantes ou desconheçam alterações de última hora, ao mesmo tempo em que obriga docentes e coordenações a repetirem as mesmas orientações diversas vezes.
+
+Para solucionar esse cenário, o escopo deste banco de dados abrange:
+* **Gestão Unificada de Atores:** Diferenciação clara entre Estudantes, Docentes e Setores Institucionais por meio de uma estrutura de generalização/especialização;
+* **Rastreabilidade de Comunicação:** Publicação de comunicados oficiais, avisos urgentes de alteração de rotina e materiais de aula vinculados a anexos, com controle de confirmação de leitura pelos estudantes;
+* **Acompanhamento de Entregáveis e Dúvidas:** Controle de prazos e submissões de atividades avaliativas por turma, além de uma central de dúvidas compartilhadas onde as respostas dos docentes ficam acessíveis a todos os alunos matriculados.
 
 ---
 
@@ -48,7 +53,7 @@ Toda a especificação técnica, diagramas, esquema relacional, normalização, 
 
 | Nome Completo | GitHub | Principais Responsabilidades |
 | :--- | :--- | :--- |
-| Alysson Davi Sampaio Silva | [@AlyssonDaviss](https://github.com/AlyssonDaviss) | Diagrama (DER), Verificação de Coerência e Consultas |
+| Alysson Davi Sampaio Silva | [@AlyssonDaviss](https://github.com/AlyssonDaviss) | Mapeamento Relacional e Amostra de Dados |
 | Emanuel Hilley Alves Oliveira | [@emanuelhilley](https://github.com/emanuelhilley) | Normalização (1FN–3FN) e Revisão Final do `tp1/modelagem.md` |
 | Kauê Aparecido de Oliveira Silva | [@kaue-aps](https://github.com/kaue-aps) | Requisitos, MER e Gestão do Repositório |
-| Miguel Macêdo Ferreira | [@MiguelMF0435](https://github.com/MiguelMF0435) | Mapeamento Relacional e Amostra de Dados |
+| Miguel Macêdo Ferreira | [@MiguelMF0435](https://github.com/MiguelMF0435) | Diagrama (DER), Verificação de Coerência e Consultas |

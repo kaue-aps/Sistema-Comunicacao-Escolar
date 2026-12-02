@@ -3,6 +3,17 @@
 
 > **Documentação Técnica — Trabalho Prático 1 (Banco de Dados - UFCA)**
 
+## Sumário
+
+1. [Especificação dos Requisitos e Modelo Conceitual](#1-especificação-dos-requisitos-e-modelo-conceitual) <!-- (Kauê Aparecido de Oliveira Silva) -->
+2. [Modelo Entidade-Relacionamento (MER)](#2-modelo-entidade-relacionamento-mer)                           <!-- (Kauê Aparecido de Oliveira Silva) -->
+3. [Diagrama Entidade-Relacionamento (DER)](#3-diagrama-entidade-relacionamento-der)                       <!-- (Miguel Macêdo Ferreira) -->
+4. [Esquema Relacional](#4-esquema-relacional)                                                             <!-- (Alysson Davi Sampaio Silva) -->
+5. [Normalização (1FN → 2FN → 3FN)](#5-normalização-1fn--2fn--3fn)                                         <!-- (Emanuel Hilley Alves Oliveira) -->
+6. [Amostra Mínima de Dados](#6-amostra-mínima-de-dados)                                                   <!-- (Alysson Davi Sampaio Silva) -->
+7. [Consultas em Linguagem Natural](#7-consultas-em-linguagem-natural)                                     <!-- (Miguel Macêdo Ferreira) -->
+
+
 ---
 
 ## 1. Especificação dos Requisitos e Modelo Conceitual

@@ -217,4 +217,23 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 <!-- Responsável: Integrante 2 -->
 
 ### 7.1. Perguntas de Negócio Respondidas pelo Banco (3 a 5 consultas)
-*(Preencher aqui)*
+
+### 1. Listar estudantes de um determinado curso
+
+Podemos pegar a tabela `ESTUDANTE` e filtrar pelo `id_curso`. Daí pegaríamos a matrícula da própria tabela `ESTUDANTE`, o nome pelo `id_usuario` da tabela `USUARIO` e o nome do curso pelo `id_curso`.
+
+### 2. Listar disciplinas de um determinado curso e suas turmas
+
+Podemos pegar a tabela `DISCIPLINA` e filtrar pelo `id_curso`. Assim, teríamos todas as disciplinas de um curso. Então, fazemos a filtragem na tabela `TURMA` pelo ID de cada disciplina que apareceu e listamos tudo.
+
+### 3. Listar professores que ministram uma determinada turma
+
+Pegamos a tabela `MINISTRA` e filtramos pela turma determinada. Depois, usaríamos o `id_docente` para buscar a área de atuação na tabela `DOCENTE` e o `id_usuario` na tabela `USUARIO` para pegar o nome, listando todas essas informações.
+
+### 4. Listar publicações de uma determinada turma
+
+Na tabela `PUBLICACAO`, filtraríamos pela turma. Depois, pegaríamos o título, a mensagem e a data das publicações. Para identificar quem publicou, usaríamos o `id_emissor` na tabela `USUARIO`, listando todas essas informações.
+
+### 5. Listar estudantes que ainda não entregaram um determinado entregável
+
+Filtramos a tabela `CURSA` pelo `id_turma`, pegando os estudantes matriculados. Depois, filtramos a tabela `SUBMETE` pelo `id_entregavel` e verificamos quais estudantes não possuem uma entrega registrada. Assim, listamos os estudantes que ainda não entregaram o entregável.

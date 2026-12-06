@@ -3,16 +3,46 @@
 
 > **Documentação Técnica — Trabalho Prático 1 (Banco de Dados - UFCA)**
 
+## Sumário
+
+1. [Especificação dos Requisitos e Modelo Conceitual](#1-especificação-dos-requisitos-e-modelo-conceitual) <!-- (Kauê Aparecido de Oliveira Silva) -->
+2. [Modelo Entidade-Relacionamento (MER)](#2-modelo-entidade-relacionamento-mer)                           <!-- (Kauê Aparecido de Oliveira Silva) -->
+3. [Diagrama Entidade-Relacionamento (DER)](#3-diagrama-entidade-relacionamento-der)                       <!-- (Miguel Macêdo Ferreira) -->
+4. [Esquema Relacional](#4-esquema-relacional)                                                             <!-- (Alysson Davi Sampaio Silva) -->
+5. [Normalização (1FN → 2FN → 3FN)](#5-normalização-1fn--2fn--3fn)                                         <!-- (Emanuel Hilley Alves Oliveira) -->
+6. [Amostra Mínima de Dados](#6-amostra-mínima-de-dados)                                                   <!-- (Alysson Davi Sampaio Silva) -->
+7. [Consultas em Linguagem Natural](#7-consultas-em-linguagem-natural)                                     <!-- (Miguel Macêdo Ferreira) -->
+
+
 ---
 
 ## 1. Especificação dos Requisitos e Modelo Conceitual
-<!-- Responsável: Integrante 1 (Modelo Conceitual) -->
+<!-- Responsável: Integrante 1 (Modelo Conceitual) & Integrante 4 (Requisitos) -->
 
 ### 1.1. Descrição do Minimundo e Regras de Negócio
-*(Preencher aqui)*
+
+Em instituições de ensino, a comunicação entre estudantes, docentes e setores administrativos costuma ocorrer de forma fragmentada por meio de múltiplos canais informais e formais (e-mails, grupos de WhatsApp, redes sociais como Instagram, murais e ambientes virtuais distintos). Como consequência dessa dispersão, estudantes frequentemente perdem prazos de entrega de trabalhos, deixam de acessar materiais de aula ou desconhecem alterações importantes na rotina acadêmica (como mudanças de sala ou cancelamentos de aula), enquanto docentes e coordenações precisam repetir as mesmas orientações diversas vezes.
+
+O sistema proposto visa centralizar e padronizar a comunicação institucional e acadêmica, oferecendo um canal oficial unificado para divulgação de comunicados, materiais de aula, prazos de entregáveis e esclarecimento público de dúvidas por turma.
+
+**Principais Regras de Negócio (RN):**
+* **RN01 — Perfis de Usuários:** Todo usuário possui um e-mail institucional único e pertence a exatamente uma das três categorias: Estudante, Docente ou Setor Institucional (ex.: Coordenação de Curso, Centro Acadêmico, Direção/Administração).
+* **RN02 — Estrutura Acadêmica:** Cada Centro Acadêmico (unidade acadêmica) vincula diversos Cursos, e cada Curso possui diversas Disciplinas em sua estrutura curricular.
+* **RN03 — Turmas Semestrais:** Uma Disciplina pode ser ofertada em diferentes Turmas a cada semestre letivo, podendo ser ministrada por um ou mais Docentes e cursada por vários Estudantes matriculados.
+* **RN04 — Publicações Oficiais e Materiais:** Docentes e Setores Institucionais publicam conteúdos classificados como *Comunicado Oficial*, *Alteração de Rotina* ou *Material de Aula*. Publicações de setores têm alcance institucional ou por curso, enquanto materiais e avisos de aula são direcionados a uma Turma específica.
+* **RN05 — Confirmação de Leitura:** Para combater a desinformação sobre avisos críticos e alterações de rotina, o sistema registra quando cada Estudante visualiza/confirma a leitura de uma Publicação.
+* **RN06 — Entregáveis (Atividades Avaliativas):** Docentes cadastram Entregáveis vinculados a uma Turma com data limite de entrega, aos quais os Estudantes matriculados submetem suas resoluções.
+* **RN07 — Central de Dúvidas Compartilhadas:** Estudantes podem registrar Dúvidas vinculadas a uma Turma; uma vez respondida pelo Docente responsável, a dúvida e sua resposta ficam visíveis para todos os alunos da turma, evitando perguntas repetidas.
+* **RN08 — Anexos Dependentes:** Toda Publicação pode conter um ou mais Anexos (PDFs, slides, listas de exercícios), os quais dependem integralmente da existência da publicação correspondente.
 
 ### 1.2. Requisitos Funcionais de Dados
-*(Preencher aqui)*
+
+* **RF01:** Gerenciar o cadastro unificado de usuários da instituição (Estudantes, Docentes e Setores Institucionais).
+* **RF02:** Manter a estrutura organizacional (Centros Acadêmicos, Cursos, Disciplinas e Turmas).
+* **RF03:** Controlar a matrícula de estudantes nas turmas e a vinculação dos docentes que ministram cada turma.
+* **RF04:** Permitir a postagem de comunicados oficiais, avisos de alteração de rotina e materiais de aula, registrando a confirmação de leitura pelos estudantes.
+* **RF05:** Gerenciar a criação de entregáveis pelos docentes e o registro das entregas/submissões realizadas pelos estudantes.
+* **RF06:** Disponibilizar um registro estruturado de dúvidas dos estudantes e respostas dos docentes por turma, além do armazenamento de anexos vinculados às publicações.
 
 ---
 
@@ -20,13 +50,107 @@
 <!-- Responsável: Integrante 1 -->
 
 ### 2.1. Entidades e Atributos
-*(Preencher aqui — garantir ≥ 8 entidades)*
+
+O modelo conceitual possui **12 entidades** (superando o mínimo obrigatório de 8 entidades), detalhadas abaixo com seus identificadores (sublinhados/em negrito) e demais atributos:
+
+1. **`USUARIO` (Superclasse / Generalização):**
+   * **<u>`id_usuario`</u>** (identificador único)
+   * `nome`
+   * `email_institucional` (único)
+   * `data_cadastro`
+2. **`ESTUDANTE` (Subclasse de `USUARIO`):**
+   * `matricula_discente` (único)
+   * `data_nascimento`
+   * `semestre_ingresso`
+3. **`DOCENTE` (Subclasse de `USUARIO`):**
+   * `matricula_funcional` (único)
+   * `area_atuacao`
+4. **`SETOR_INSTITUCIONAL` (Subclasse de `USUARIO`):**
+   * `sigla_setor` (único — ex.: COORD-ES, DIR-CCT, CA-COMP)
+   * `tipo_setor` (Administração, Coordenação de Curso, Centro Acadêmico, Reitoria)
+   * `telefone_contato` *(multivalorado)*
+5. **`CURSO`:**
+   * **<u>`id_curso`</u>** (identificador único)
+   * `nome_curso`
+   * `turno`
+   * `carga_horaria_total`
+6. **`DISCIPLINA`:**
+   * **<u>`id_disciplina`</u>** (identificador único)
+   * `nome_disciplina`
+   * `carga_horaria`
+7. **`TURMA`:**
+   * **<u>`id_turma`</u>** (identificador único)
+   * `codigo_turma` (ex.: `T01`)
+   * `semestre_letivo` (ex.: `2026.2`)
+   * `sala`
+   * `horario`
+8. **`PUBLICACAO` (Comunicados, Avisos de Rotina e Materiais):**
+   * **<u>`id_publicacao`</u>** (identificador único)
+   * `titulo`
+   * `mensagem`
+   * `tipo_publicacao` (Comunicado Oficial, Alteração de Rotina, Material de Aula)
+   * `data_postagem`
+   * `prioridade` (Normal, Urgente)
+9. **`ENTREGAVEL` (Atividades e Trabalhos):**
+    * **<u>`id_entregavel`</u>** (identificador único)
+    * `titulo`
+    * `descricao`
+    * `tipo_entregavel` (Trabalho, Lista, Projeto, Seminário)
+    * `data_postagem`
+    * `data_limite`
+10. **`DUVIDA` (Perguntas e Respostas da Turma):**
+    * **<u>`id_duvida`</u>** (identificador único)
+    * `titulo_duvida`
+    * `pergunta`
+    * `data_pergunta`
+    * `resposta` *(opcional — preenchida pelo docente)*
+    * `data_resposta` *(opcional)*
+    * `status` (Aberta, Respondida)
+11. **`ANEXO` (Entidade Fraca de `PUBLICACAO`):**
+    * **<u>`numero_sequencial`</u>** *(chave parcial)*
+    * `nome_arquivo`
+    * `tipo_arquivo` (PDF, Slide, Documento, Planilha)
+    * `url_arquivo`
+    * `data_upload`
+
+---
 
 ### 2.2. Relacionamentos, Cardinalidades e Papéis
-*(Preencher aqui — garantir ≥ 2 relacionamentos N:M)*
 
-### 2.3. Entidade Fraca ou Hierarquia (Generalização/Especialização)
-*(Preencher aqui)*
+A tabela a seguir apresenta os relacionamentos do modelo, contemplando **3 relacionamentos N:M** (acima do mínimo de 2 exigidos) e seus respectivos papéis:
+
+| Relacionamento | Entidades Envolvidas | Cardinalidade | Papéis / Observações e Atributos do Relacionamento |
+| :--- | :--- | :---: | :--- |
+| **`VINCULA`** | `SETOR INSTITUCIONAL` — `CURSO` | **1:N** | Um setor institucional responsável/unidade acadêmica vincula vários cursos; cada curso está vinculado a um setor responsável `(1,1)` / `(1,N)`. |
+| **`MATRICULADO_EM`** | `CURSO` — `ESTUDANTE` | **1:N** | Um curso possui vários estudantes; cada estudante pertence a um curso `(1,1)` / `(0,N)`. |
+| **`COMPOE`** | `CURSO` — `DISCIPLINA` | **1:N** | Um curso possui várias disciplinas; cada disciplina pertence a um curso `(1,1)` / `(1,N)`. |
+| **`OFERTA`** | `DISCIPLINA` — `TURMA` | **1:N** | Uma disciplina possui várias turmas ao longo dos semestres; cada turma refere-se a uma disciplina `(1,1)` / `(0,N)`. |
+| **`CURSA` *(N:M)*** | `ESTUDANTE` — `TURMA` | **N:M** | Estudante `(aluno)` cursa várias turmas e uma turma possui vários estudantes `(0,N)` / `(1,N)`. **Atributos:** `situacao_matricula` (Ativa, Trancada). |
+| **`MINISTRA` *(N:M)*** | `DOCENTE` — `TURMA` | **N:M** | Docente `(ministrante)` leciona em várias turmas e uma turma pode ter mais de um docente `(0,N)` / `(1,N)`. **Atributos:** `funcao` (Titular, Auxiliar). |
+| **`EMITE`** | `USUARIO` — `PUBLICACAO` | **1:N** | Um usuário `(emissor)` posta várias publicações; cada publicação possui um único emissor `(1,1)` / `(0,N)`. |
+| **`DIRECIONA_PARA`** | `TURMA` — `PUBLICACAO` | **1:N** | Uma turma recebe várias publicações (materiais e avisos específicos); uma publicação pode estar vinculada a uma turma ou ser geral `(0,1)` / `(0,N)`. |
+| **`VISUALIZA` *(N:M)*** | `ESTUDANTE` — `PUBLICACAO` | **N:M** | Estudante `(leitor)` visualiza várias publicações e uma publicação é lida por vários estudantes `(0,N)` / `(0,N)`. **Atributos:** `data_hora_leitura`, `confirmado`. |
+| **`PROPOE`** | `TURMA` — `ENTREGAVEL` | **1:N** | Uma turma possui vários entregáveis; cada entregável pertence a uma turma `(1,1)` / `(0,N)`. |
+| **`SUBMETE` *(N:M)*** | `ESTUDANTE` — `ENTREGAVEL` | **N:M** | Estudante `(autor_entrega)` submete resoluções para vários entregáveis `(0,N)` / `(0,N)`. **Atributos:** `data_envio`, `url_submissao`, `status_entrega` (Entregue, Atrasado), `nota`. |
+| **`POSTA_DUVIDA`** | `ESTUDANTE` — `DUVIDA` | **1:N** | Um estudante `(perguntador)` registra várias dúvidas; cada dúvida é criada por um estudante `(1,1)` / `(0,N)`. |
+| **`PERTENCE_TURMA`** | `TURMA` — `DUVIDA` | **1:N** | Uma turma concentra várias dúvidas; cada dúvida pertence a uma turma `(1,1)` / `(0,N)`. |
+| **`RESPONDE`** | `DOCENTE` — `DUVIDA` | **1:N** | Um docente `(respondedor)` responde a várias dúvidas; cada dúvida é respondida por no máximo um docente `(0,1)` / `(0,N)`. |
+| **`CONTEM_ANEXO` *(Identificador)*** | `PUBLICACAO` — `ANEXO` | **1:N** | Relacionamento identificador da entidade fraca `ANEXO`. Uma publicação contém vários anexos; cada anexo pertence obrigatoriamente a uma publicação `(1,1)` / `(0,N)`. |
+
+---
+
+### 2.3. Entidade Fraca e Hierarquia (Generalização/Especialização)
+
+Para atender aos requisitos de expressividade conceitual do projeto e eliminar redundâncias estruturais, o modelo emprega ambos os recursos:
+
+1. **Hierarquia (`USUARIO` ---> `ESTUDANTE`, `DOCENTE`, `SETOR_INSTITUCIONAL`):**
+   * **Restrições Semânticas:** Especialização **Total** (`t`) e **Disjunta** (`d`). Todo usuário cadastrado na plataforma deve obrigatoriamente pertencer a uma das três categorias, e cada conta institucional corresponde a apenas um perfil específico (setores como Coordenação de Curso ou Centro Acadêmico possuem contas próprias separadas das contas pessoais dos docentes/alunos).
+   * **Justificativa Conceitual:** Evita duplicar atributos comuns (`nome`, `email_institucional`) e centraliza a emissão de `PUBLICACAO` em uma única entidade (`USUARIO`), evitando que cinco entidades diferentes precisem se ligar individualmente a `PUBLICACAO`.
+   * *(Nota para o Esquema Relacional — Seção 4: Recomenda-se o mapeamento por **Tabela por Subclasse**, criando uma tabela base `USUARIO` e tabelas específicas para `ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL` conectadas via PK/FK, evitando campos nulos).*
+
+2. **Entidade Fraca (`ANEXO` dependente de `PUBLICACAO`):**
+   * **Identificação:** `ANEXO` não possui identificador global próprio; sua identificação ocorre pela composição da chave primária da entidade proprietária (`PUBLICACAO.id_publicacao`) com sua **chave parcial** (`numero_sequencial`: 1, 2, 3... dentro da respectiva publicação).
+   * **Justificativa Conceitual:** Um arquivo anexo (como um slide de aula ou PDF de comunicado) não possui existência autônoma fora da publicação que o originou; caso a publicação seja removida, todos os seus anexos são eliminados em cascata.
 
 ---
 
@@ -76,4 +200,3 @@
 
 ### 7.1. Perguntas de Negócio Respondidas pelo Banco (3 a 5 consultas)
 *(Preencher aqui)*
-```[cite: 1, 2, 6, 7]

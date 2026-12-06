@@ -161,7 +161,25 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 ![Diagrama mer](diagrama_DER.png)
 
 ### 3.2. Checklist de Coerência MER ↔ DER
-*(Preencher aqui)*
+
+## 1. Complexidade mínima
+- [x] Possui pelo menos 8 entidades (17 entidades/tabelas).
+- [x] Possui pelo menos 2 relacionamentos N:M (`CURSA`, `MINISTRA`, `VISUALIZA` e `SUBMETE`).
+- [x] Possui entidade fraca (`ANEXO`, com chave parcial `numero_sequencial`).
+- [x] Possui hierarquia de especialização (`USUARIO` → `ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL`).
+- [x] Estratégias de mapeamento definidas: entidade fraca com chave composta e especialização com tabelas próprias, compartilhando a PK/FK de `USUARIO`.
+
+## 2. Coerência MER ↔ DER
+- [x] As entidades do MER possuem correspondência no DER.
+- [x] Os relacionamentos do MER foram representados no DER por FKs ou tabelas associativas.
+- [x] Os atributos e identificadores foram preservados na conversão.
+
+## 3. Conversão completa
+- [x] Todas as entidades possuem tabelas correspondentes.
+- [x] Todas as tabelas possuem chaves primárias (PK).
+- [x] Os relacionamentos 1:N possuem chaves estrangeiras (FK).
+- [x] Os relacionamentos N:M possuem tabelas associativas com PKs compostas.
+- [x] A entidade fraca possui chave composta e FK para sua entidade proprietária.
 
 ---
 

@@ -57,12 +57,12 @@
 
 ### 5.1. Levantamento das Dependências Funcionais (DFs)
 
-Com base nas regras de negócio (Seção 1.1) e nos atributos do MER (Seção 2), listam-se abaixo as Dependências Funcionais ($X \rightarrow Y$, onde $X$ determina univocamente $Y$) do sistema:
+listam-se abaixo as Dependências Funcionais ($X \rightarrow Y$, onde $X$ determina univocamente $Y$) do sistema:
 
 #### A. Entidades de Usuários (Hierarquia)
 * **`USUARIO`:**
   * `id_usuario` → `nome`, `email_institucional`, `data_cadastro`
-  * `email_institucional` → `id_usuario`, `nome`, `data_cadastro` *(chave candidata única conforme RN01)*
+  * `email_institucional` → `id_usuario`, `nome`, `data_cadastro` *(chave candidata única)*
 * **`ESTUDANTE`:**
   * `id_usuario` → `matricula_discente`, `data_nascimento`, `semestre_ingresso`, `id_curso`
   * `matricula_discente` → `id_usuario`, `data_nascimento`, `semestre_ingresso`, `id_curso` *(chave candidata única)*
@@ -71,11 +71,13 @@ Com base nas regras de negócio (Seção 1.1) e nos atributos do MER (Seção 2)
   * `matricula_funcional` → `id_usuario`, `area_atuacao` *(chave candidata única)*
 * **`SETOR_INSTITUCIONAL`:**
   * `id_usuario` → `sigla_setor`, `tipo_setor`
-  * `sigla_setor` → `id_usuario`, `tipo_setor` *(chave candidata única; o atributo multivalorado `telefone_contato` é tratado na 1FN)*
+  * `sigla_setor` → `id_usuario`, `tipo_setor` *(chave candidata única)*
+* **`SETOR_TELEFONE`:**
+  * `(id_setor, telefone_contato)` → *(chave primária composta; relação totalmente chaveada sem atributos não-chave)*
 
 #### B. Estrutura Acadêmica
 * **`CURSO`:**
-  * `id_curso` → `nome_curso`, `turno`, `carga_horaria_total`, `id_setor_responsavel`
+  * `id_curso` → `nome_curso`, `turno`, `carga_horaria_total`, `id_setor`
 * **`DISCIPLINA`:**
   * `id_disciplina` → `nome_disciplina`, `carga_horaria`, `id_curso`
 * **`TURMA`:**
@@ -84,11 +86,11 @@ Com base nas regras de negócio (Seção 1.1) e nos atributos do MER (Seção 2)
 
 #### C. Comunicação, Entregáveis, Dúvidas e Anexos
 * **`PUBLICACAO`:**
-  * `id_publicacao` → `titulo`, `mensagem`, `tipo_publicacao`, `data_postagem`, `prioridade`, `id_usuario_emissor`, `id_turma`
+  * `id_publicacao` → `titulo`, `mensagem`, `tipo_publicacao`, `data_postagem`, `prioridade`, `id_emissor`, `id_curso`, `id_turma`
 * **`ENTREGAVEL`:**
-  * `id_entregavel` → `titulo`, `descricao`, `tipo_entregavel`, `data_postagem`, `data_limite`, `id_turma`
+  * `id_entregavel` → `titulo`, `descricao`, `tipo_entregavel`, `data_postagem`, `data_limite`, `id_turma`, `id_docente`
 * **`DUVIDA`:**
-  * `id_duvida` → `titulo_duvida`, `pergunta`, `data_pergunta`, `resposta`, `data_resposta`, `status`, `id_estudante`, `id_turma`, `id_docente_respondedor`
+  * `id_duvida` → `titulo_duvida`, `pergunta`, `data_pergunta`, `resposta`, `data_resposta`, `status`, `id_estudante`, `id_turma`, `id_docente_resposta`
 * **`ANEXO` (Entidade Fraca de `PUBLICACAO`):**
   * `(id_publicacao, numero_sequencial)` → `nome_arquivo`, `tipo_arquivo`, `url_arquivo`, `data_upload` *(chave composta pela PK da entidade proprietária + chave parcial)*
 

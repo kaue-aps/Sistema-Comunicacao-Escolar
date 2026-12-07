@@ -189,7 +189,12 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 ![Diagrama mer](diagrama_DER.png)
 
 ### 4.2. Justificativa da Estratégia de Mapeamento (Entidade Fraca / Hierarquia)
-*(Preencher aqui)*
+
+Na conversão do MER para o DER, convertemos a entidade fraca `ANEXO` em uma tabela com chave primária composta por `id_publicacao` e `numero_sequencial`, utilizando o identificador da publicação também como chave estrangeira. Também convertemos o atributo multivalorado `telefone_contato`, de `SETOR_INSTITUCIONAL`, em uma tabela própria (`SETOR_TELEFONE`), para que um setor possua vários telefones.
+
+Para a especialização de `USUARIO`, criamos uma tabela para a superclasse (`USUARIO`) e uma para cada subclasse (`ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL`). Usamos o identificador de `USUARIO` como chave primária e estrangeira nas subclasses, mantendo seus atributos específicos e mantendo a regra de que cada usuário pertence a exatamente uma das três categorias, conforme a RN01.
+
+Nos relacionamentos 1:N, representamos por chaves estrangeiras, enquanto os relacionamentos N:M foram convertidos em tabelas associativas, utilizando as chaves das entidades envolvidas. Com isso, preservamos os identificadores, atributos e relacionamentos definidos no MER, adaptando sua estrutura para o modelo relacional.
 
 ---
 

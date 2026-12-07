@@ -105,7 +105,19 @@ listam-se abaixo as Dependências Funcionais ($X \rightarrow Y$, onde $X$ determ
   * `(id_estudante, id_entregavel)` → `data_envio`, `url_submissao`, `status_entrega`, `nota`
 
 ### 5.2. Aplicação e Justificativa (1FN, 2FN e 3FN)
-*(Demonstrar passo a passo em pelo menos uma tabela problemática)*
+
+Para garantir a integridade dos dados e eliminar redundâncias estruturais, demonstra-se a aplicação das formas normais até a Terceira Forma Normal (3FN) em dois cenários do domínio.
+
+---
+
+#### Cenário 1: Tratamento de Atributo Multivalorado (`SETOR_INSTITUCIONAL` → 1FN)
+
+* **Problema identificado (Violação da 1FN):** No MER (Seção 2.1), a entidade `SETOR_INSTITUCIONAL` apresenta o atributo multivalorado `telefone_contato`, permitindo que um setor cadastre múltiplos telefones em um único registro.
+* **Anomalias prevenidas:** Evita armazenar listas separadas por vírgula em um único campo (o que inviabiliza buscas e integridade referencial) ou criar colunas fixas e limitadas (`telefone_1`, `telefone_2`) que geram valores nulos.
+* **Decomposição:** Extrai-se o atributo multivalorado para uma tabela própria com chave primária composta, garantindo a atomicidade dos valores:
+  * **`SETOR_INSTITUCIONAL`** (**`id_usuario`** *(PK/FK)*, `sigla_setor`, `tipo_setor`)
+  * **`SETOR_TELEFONE`** (**`id_setor`** *(PK/FK)*, **`telefone_contato`** *(PK)*)
+
 
 ---
 

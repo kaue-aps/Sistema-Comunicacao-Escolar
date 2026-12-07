@@ -68,18 +68,49 @@
 
 
 ### 6.1. Instâncias das Tabelas (5 a 10 tuplas relevantes)
-| Nº | Tabela     | Tupla                                                                                                                                                                               |
-| -- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1  | USUARIO    | (1, 'Carlos Silva', 'carlos\@universidade.edu.br', '2026-01-10')                                                                                                                    |
-| 2  | USUARIO    | (2, 'Ana Souza', 'ana\@universidade.edu.br', '2026-01-12')                                                                                                                          |
-| 3  | DOCENTE    | (1, 'DOC001', 'Tecnologia da Informação')                                                                                                                                           |
-| 4  | ESTUDANTE  | (2, '20261001', '2026.1', '2005-08-15')                                                                                                                                             |
-| 5  | PUBLICACAO | (101, 1, 'Introdução à Programação', 'Material introdutório sobre lógica de programação.', 'material', '2026-02-01', 'alta')                                                        |
-| 6  | ANEXO      | (201, 101, 'apostila.pdf', 'pdf', '[https://universidade.edu.br/arquivos/apostila.pdf](https://universidade.edu.br/arquivos/apostila.pdf?utm_source=chatgpt.com)', '2026-02-01', 1) |
-| 7  | ENTREGAVEL | (301, 'Atividade 01 - Algoritmos', 'Desenvolver um algoritmo utilizando estruturas condicionais.', '2026-02-02', '2026-02-15', 'arquivo')                                           |
-| 8  | DUVIDA     | (401, 2, 'Dúvida sobre estruturas condicionais', 'Como utilizar o comando if em Python?', '2026-02-05', 'PENDENTE', NULL, NULL)                                                     |
-| 9  | SUBMETE    | (2, 301, '2026-02-14', '[https://universidade.edu.br/submissoes/atividade01.pdf](https://universidade.edu.br/submissoes/atividade01.pdf?utm_source=chatgpt.com)', 'ENTREGUE', 9.5)  |
-| 10 | RESPONDE   | (401, 1, 'Utilize a estrutura if seguida da condição e dos comandos que deseja executar.', '2026-02-06', TRUE)                                                                      |
+### `USUARIO`
+| id_usuario | nome | email_institucional | data_cadastro |
+| :--- | :--- | :--- | :--- |
+| 1 | Carlos Silva | carlos@universidade.edu.br | 2026-01-10 |
+| 2 | Ana Souza | ana@universidade.edu.br | 2026-01-12 |
+
+### `DOCENTE`
+| id_usuario | matricula_funcional | area_atuacao |
+| :--- | :--- | :--- |
+| 1 | DOC001 | Tecnologia da Informação |
+
+### `ESTUDANTE`
+| id_usuario | matricula_discente | data_nascimento | semestre_ingresso | id_curso |
+| :--- | :--- | :--- | :--- | :--- |
+| 2 | 20261001 | 2005-08-15 | 20261 | 5 |
+
+### `PUBLICACAO`
+| id_publicacao | titulo | mensagem | tipo_publicacao | data_postagem | prioridade | id_emissor | id_curso | id_turma |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 101 | Introdução à Programação | Material introdutório sobre lógica de programação. | material | 2026-02-01 | alta | 1 | 5 | 2 |
+
+### `ANEXO`
+
+| id_publicacao | numero_sequencial | nome_arquivo | tipo_arquivo | url_arquivo | data_upload |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 101 | 1 | apostila.pdf | pdf | https://universidade.edu.br/arquivos/apostila.pdf | 2026-02-01 |
+No esquema relacional não existe `id_anexo`; a chave primária é composta por `(id_publicacao, numero_sequencial)`
+
+### `ENTREGAVEL`
+| id_entregavel | titulo | descricao | tipo_entregavel | data_postagem | data_limite | id_turma | id_docente |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 301 | Atividade 01 - Algoritmos | Desenvolver um algoritmo utilizando estruturas condicionais. | arquivo | 2026-02-02 | 2026-02-15 | 2 | 1 |
+
+### `DUVIDA`
+
+| id_duvida | titulo_duvida | pergunta | data_pergunta | resposta | data_resposta | status | id_estudante | id_turma | id_docente_resposta |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 401 | Dúvida sobre estruturas condicionais | Como utilizar o comando if em Python? | 2026-02-05 | Utilize a estrutura if seguida da condição e dos comandos que deseja executar. | 2026-02-06 | RESPONDIDA | 2 | 2 | 1 |
+
+### `SUBMETE`
+| id_estudante | id_entregavel | data_envio | url_submissao | status_entrega | nota |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2 | 301 | 2026-02-14 | https://universidade.edu.br/submissoes/atividade01.pdf | ENTREGUE | 9.5 |
 ---
 
 ## 7. Consultas em Linguagem Natural

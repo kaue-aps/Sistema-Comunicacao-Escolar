@@ -158,10 +158,27 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 <!-- Responsável: Integrante 2 -->
 
 ### 3.1. Diagrama ([Notação Chen / Crow's Foot])
-*(Inserir aqui a imagem legível do diagrama salva em `tp1/img/`)*
 
 ### 3.2. Checklist de Coerência MER ↔ DER
-*(Preencher aqui)*
+
+## 1. Complexidade mínima
+- [x] Possui pelo menos 8 entidades (17 entidades/tabelas).
+- [x] Possui pelo menos 2 relacionamentos N:M (`CURSA`, `MINISTRA`, `VISUALIZA` e `SUBMETE`).
+- [x] Possui entidade fraca (`ANEXO`, com chave parcial `numero_sequencial`).
+- [x] Possui hierarquia de especialização (`USUARIO` → `ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL`).
+- [x] Estratégias de mapeamento definidas: entidade fraca com chave composta e especialização com tabelas próprias, compartilhando a PK/FK de `USUARIO`.
+
+## 2. Coerência MER ↔ DER
+- [x] As entidades do MER possuem correspondência no DER.
+- [x] Os relacionamentos do MER foram representados no DER por FKs ou tabelas associativas.
+- [x] Os atributos e identificadores foram preservados na conversão.
+
+## 3. Conversão completa
+- [x] Todas as entidades possuem tabelas correspondentes.
+- [x] Todas as tabelas possuem chaves primárias (PK).
+- [x] Os relacionamentos 1:N possuem chaves estrangeiras (FK).
+- [x] Os relacionamentos N:M possuem tabelas associativas com PKs compostas.
+- [x] A entidade fraca possui chave composta e FK para sua entidade proprietária.
 
 ---
 
@@ -169,10 +186,15 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 <!-- Responsável: Integrante 3 -->
 
 ### 4.1. Mapeamento das Tabelas, Colunas e Chaves (PK/FK)
-*(Preencher aqui)*
+![Diagrama mer](diagrama_DER.png)
 
 ### 4.2. Justificativa da Estratégia de Mapeamento (Entidade Fraca / Hierarquia)
-*(Preencher aqui)*
+
+Na conversão do MER para o DER, convertemos a entidade fraca `ANEXO` em uma tabela com chave primária composta por `id_publicacao` e `numero_sequencial`, utilizando o identificador da publicação também como chave estrangeira. Também convertemos o atributo multivalorado `telefone_contato`, de `SETOR_INSTITUCIONAL`, em uma tabela própria (`SETOR_TELEFONE`), para que um setor possua vários telefones.
+
+Para a especialização de `USUARIO`, criamos uma tabela para a superclasse (`USUARIO`) e uma para cada subclasse (`ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL`). Usamos o identificador de `USUARIO` como chave primária e estrangeira nas subclasses, mantendo seus atributos específicos e mantendo a regra de que cada usuário pertence a exatamente uma das três categorias, conforme a RN01.
+
+Nos relacionamentos 1:N, representamos por chaves estrangeiras, enquanto os relacionamentos N:M foram convertidos em tabelas associativas, utilizando as chaves das entidades envolvidas. Com isso, preservamos os identificadores, atributos e relacionamentos definidos no MER, adaptando sua estrutura para o modelo relacional.
 
 ---
 
@@ -199,4 +221,23 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 <!-- Responsável: Integrante 2 -->
 
 ### 7.1. Perguntas de Negócio Respondidas pelo Banco (3 a 5 consultas)
-*(Preencher aqui)*
+
+### 1. Listar estudantes de um determinado curso
+
+Podemos pegar a tabela `ESTUDANTE` e filtrar pelo `id_curso`. Daí pegaríamos a matrícula da própria tabela `ESTUDANTE`, o nome pelo `id_usuario` da tabela `USUARIO` e o nome do curso pelo `id_curso`.
+
+### 2. Listar disciplinas de um determinado curso e suas turmas
+
+Podemos pegar a tabela `DISCIPLINA` e filtrar pelo `id_curso`. Assim, teríamos todas as disciplinas de um curso. Então, fazemos a filtragem na tabela `TURMA` pelo ID de cada disciplina que apareceu e listamos tudo.
+
+### 3. Listar professores que ministram uma determinada turma
+
+Pegamos a tabela `MINISTRA` e filtramos pela turma determinada. Depois, usaríamos o `id_docente` para buscar a área de atuação na tabela `DOCENTE` e o `id_usuario` na tabela `USUARIO` para pegar o nome, listando todas essas informações.
+
+### 4. Listar publicações de uma determinada turma
+
+Na tabela `PUBLICACAO`, filtraríamos pela turma. Depois, pegaríamos o título, a mensagem e a data das publicações. Para identificar quem publicou, usaríamos o `id_emissor` na tabela `USUARIO`, listando todas essas informações.
+
+### 5. Listar estudantes que ainda não entregaram um determinado entregável
+
+Filtramos a tabela `CURSA` pelo `id_turma`, pegando os estudantes matriculados. Depois, filtramos a tabela `SUBMETE` pelo `id_entregavel` e verificamos quais estudantes não possuem uma entrega registrada. Assim, listamos os estudantes que ainda não entregaram o entregável.

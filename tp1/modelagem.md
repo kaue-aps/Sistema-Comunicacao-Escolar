@@ -118,7 +118,30 @@ Para garantir a integridade dos dados e eliminar redundâncias estruturais, demo
   * **`SETOR_INSTITUCIONAL`** (**`id_usuario`** *(PK/FK)*, `sigla_setor`, `tipo_setor`)
   * **`SETOR_TELEFONE`** (**`id_setor`** *(PK/FK)*, **`telefone_contato`** *(PK)*)
 
+---
 
+#### Cenário 2: Decomposição Passo a Passo (`1FN → 2FN → 3FN`) de Tabela Problemática
+
+Considere uma relação inicial não normalizada chamada **`REGISTRO_SUBMISSAO_BRUTO`**, que centraliza em uma única tabela o acompanhamento de entregas de atividades avaliativas:
+
+> `REGISTRO_SUBMISSAO_BRUTO` (**`id_estudante`**, **`id_entregavel`**, `matricula_discente`, `id_curso`, `nome_curso`, `id_turma`, `semestre_letivo`, `id_disciplina`, `nome_disciplina`, `titulo_entregavel`, `data_limite`, `id_docente`, `data_envio`, `url_submissao`, `status_entrega`, `nota`)
+
+**Dependências funcionais da relação:**
+ 
+| DF | Descrição |
+| :--- | :--- |
+| DF1 | `(id_estudante, id_entregavel)` → `data_envio`, `url_submissao`, `status_entrega`, `nota` |
+| DF2 | `id_estudante` → `matricula_discente`, `id_curso` |
+| DF3 | `id_curso` → `nome_curso` |
+| DF4 | `id_entregavel` → `titulo_entregavel`, `data_limite`, `id_turma`, `id_docente` |
+| DF5 | `id_turma` → `semestre_letivo`, `id_disciplina` |
+| DF6 | `id_disciplina` → `nome_disciplina` |
+ 
+**Anomalias presentes na relação bruta:**
+* **Inserção:** não é possível cadastrar um entregável (ou um estudante) sem que exista ao menos uma submissão.
+* **Atualização:** alterar o `nome_curso` ou o `titulo_entregavel` exige atualizar todas as linhas em que eles se repetem; se alguma for esquecida, os dados ficam inconsistentes.
+* **Remoção:** apagar a única submissão de um entregável elimina também os dados do entregável e da turma.
+ 
 ---
 
 ## 6. Amostra Mínima de Dados

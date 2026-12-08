@@ -337,18 +337,86 @@ Nos relacionamentos 1:N, representamos por chaves estrangeiras, enquanto os rela
 
 Podemos pegar a tabela `ESTUDANTE` e filtrar pelo `id_curso`. Daí pegaríamos a matrícula da própria tabela `ESTUDANTE`, o nome pelo `id_usuario` da tabela `USUARIO` e o nome do curso pelo `id_curso`.
 
+```mermaid
+flowchart TD
+    E["ESTUDANTE"] -->|"id_usuario"| U["USUARIO"]
+    E -->|"id_curso"| C["CURSO"]
+
+    E --> A["matricula_discente"]
+    U --> B["nome"]
+    C --> D["nome_curso"]
+
+    F["Filtro: ESTUDANTE.id_curso = valor desejado"] --> E
+```
+
 ### 2. Listar disciplinas de um determinado curso e suas turmas
 
 Podemos pegar a tabela `DISCIPLINA` e filtrar pelo `id_curso`. Assim, teríamos todas as disciplinas de um curso. Então, fazemos a filtragem na tabela `TURMA` pelo ID de cada disciplina que apareceu e listamos tudo.
+
+```mermaid
+flowchart TD
+    D["DISCIPLINA"] -->|"id_disciplina"| T["TURMA"]
+    D -->|"id_curso"| C["CURSO"]
+
+    D --> A["nome_disciplina"]
+    T --> B["codigo_turma"]
+    T --> E["semestre_letivo"]
+    C --> F["nome_curso"]
+
+    G["Filtro: DISCIPLINA.id_curso = valor desejado"] --> D
+```
 
 ### 3. Listar professores que ministram uma determinada turma
 
 Pegamos a tabela `MINISTRA` e filtramos pela turma determinada. Depois, usaríamos o `id_docente` para buscar a área de atuação na tabela `DOCENTE` e o `id_usuario` na tabela `USUARIO` para pegar o nome, listando todas essas informações.
 
+```mermaid
+flowchart TD
+    M["MINISTRA"] -->|"id_docente"| D["DOCENTE"]
+    D -->|"id_usuario"| U["USUARIO"]
+    M -->|"id_turma"| T["TURMA"]
+
+    D --> A["area_atuacao"]
+    U --> B["nome"]
+    M --> C["funcao"]
+
+    F["Filtro: MINISTRA.id_turma = valor desejado"] --> M
+```
+
 ### 4. Listar publicações de uma determinada turma
 
 Na tabela `PUBLICACAO`, filtraríamos pela turma. Depois, pegaríamos o título, a mensagem e a data das publicações. Para identificar quem publicou, usaríamos o `id_emissor` na tabela `USUARIO`, listando todas essas informações.
 
+```mermaid
+flowchart TD
+    P["PUBLICACAO"] -->|"id_emissor"| U["USUARIO"]
+    P -->|"id_turma"| T["TURMA"]
+
+    P --> A["titulo"]
+    P --> B["mensagem"]
+    P --> C["data_postagem"]
+    U --> D["nome"]
+
+    F["Filtro: PUBLICACAO.id_turma = valor desejado"] --> P
+```
+
 ### 5. Listar estudantes que ainda não entregaram um determinado entregável
 
 Filtramos a tabela `CURSA` pelo `id_turma`, pegando os estudantes matriculados. Depois, filtramos a tabela `SUBMETE` pelo `id_entregavel` e verificamos quais estudantes não possuem uma entrega registrada. Assim, listamos os estudantes que ainda não entregaram o entregável.
+
+```mermaid
+flowchart TD
+    C["CURSA"] -->|"id_estudante"| E["ESTUDANTE"]
+    C -->|"id_turma"| T["TURMA"]
+    E -->|"id_usuario"| U["USUARIO"]
+
+    S["SUBMETE"] -->|"id_estudante"| E
+    S -->|"id_entregavel"| EN["ENTREGAVEL"]
+
+    U --> A["nome"]
+    E --> B["matricula_discente"]
+
+    F["Filtro: CURSA.id_turma = turma do entregável"] --> C
+    G["Filtro: SUBMETE.id_entregavel = entregável desejado"] --> S
+    H["Estudantes sem registro correspondente em SUBMETE"] --> R["Resultado"]
+```

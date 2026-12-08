@@ -333,7 +333,7 @@ Nos relacionamentos 1:N, representamos por chaves estrangeiras, enquanto os rela
 
 ### 7.1. Perguntas de Negócio Respondidas pelo Banco (3 a 5 consultas)
 
-### 1. Listar estudantes de um determinado curso
+### 1. Listar todos os estudantes de um determinado curso, exibindo o nome do estudante, sua matrícula e o nome do curso.
 
 Podemos pegar a tabela `ESTUDANTE` e filtrar pelo `id_curso`. Daí pegaríamos a matrícula da própria tabela `ESTUDANTE`, o nome pelo `id_usuario` da tabela `USUARIO` e o nome do curso pelo `id_curso`.
 
@@ -349,7 +349,7 @@ flowchart TD
     F["Filtro: ESTUDANTE.id_curso = valor desejado"] --> E
 ```
 
-### 2. Listar disciplinas de um determinado curso e suas turmas
+### 2. Listar todas as disciplinas de um determinado curso, exibindo o nome de cada disciplina e as turmas oferecidas.
 
 Podemos pegar a tabela `DISCIPLINA` e filtrar pelo `id_curso`. Assim, teríamos todas as disciplinas de um curso. Então, fazemos a filtragem na tabela `TURMA` pelo ID de cada disciplina que apareceu e listamos tudo.
 
@@ -366,7 +366,7 @@ flowchart TD
     G["Filtro: DISCIPLINA.id_curso = valor desejado"] --> D
 ```
 
-### 3. Listar professores que ministram uma determinada turma
+### 3. Listar todos os professores que ministram uma determinada turma, exibindo o nome e a área de atuação de cada professor.
 
 Pegamos a tabela `MINISTRA` e filtramos pela turma determinada. Depois, usaríamos o `id_docente` para buscar a área de atuação na tabela `DOCENTE` e o `id_usuario` na tabela `USUARIO` para pegar o nome, listando todas essas informações.
 
@@ -383,7 +383,7 @@ flowchart TD
     F["Filtro: MINISTRA.id_turma = valor desejado"] --> M
 ```
 
-### 4. Listar publicações de uma determinada turma
+### 4. Listar todas as publicações de uma determinada turma, exibindo o título, a mensagem, a data de postagem e o nome de quem publicou.
 
 Na tabela `PUBLICACAO`, filtraríamos pela turma. Depois, pegaríamos o título, a mensagem e a data das publicações. Para identificar quem publicou, usaríamos o `id_emissor` na tabela `USUARIO`, listando todas essas informações.
 
@@ -400,7 +400,7 @@ flowchart TD
     F["Filtro: PUBLICACAO.id_turma = valor desejado"] --> P
 ```
 
-### 5. Listar estudantes que ainda não entregaram um determinado entregável
+### 5. Listar os estudantes que ainda não entregaram um determinado entregável, exibindo o nome e a matrícula desses estudantes.
 
 Filtramos a tabela `CURSA` pelo `id_turma`, pegando os estudantes matriculados. Depois, filtramos a tabela `SUBMETE` pelo `id_entregavel` e verificamos quais estudantes não possuem uma entrega registrada. Assim, listamos os estudantes que ainda não entregaram o entregável.
 

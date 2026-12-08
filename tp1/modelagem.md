@@ -189,6 +189,116 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 
 ### 4.1. Mapeamento das Tabelas, Colunas e Chaves (PK/FK)
 
+**USUARIO**
+
+| <u>id_usuario</u> | nome | email_institucional | data_cadastro |
+|---|---|---|---|
+
+
+**ESTUDANTE**
+
+| <u>id_usuario</u> | matricula_discente | data_nascimento | semestre_ingresso | id_curso |
+|---|---|---|---|---|
+| FK → USUARIO.id_usuario | | | | FK → CURSO.id_curso |
+
+
+**DOCENTE**
+
+| <u>id_usuario</u> | matricula_funcional | area_atuacao |
+|---|---|---|
+| FK → USUARIO.id_usuario | | |
+
+
+**SETOR_INSTITUCIONAL**
+
+| <u>id_usuario</u> | sigla_setor | tipo_setor |
+|---|---|---|
+| FK → USUARIO.id_usuario | | |
+
+
+**SETOR_TELEFONE**
+
+| <u>id_setor</u> | <u>telefone_contato</u> |
+|---|---|
+| FK → SETOR_INSTITUCIONAL.id_usuario | |
+
+
+**CURSO**
+
+| <u>id_curso</u> | nome_curso | turno | carga_horaria_total | id_setor |
+|---|---|---|---|---|
+| | | | | FK → SETOR_INSTITUCIONAL.id_usuario |
+
+
+**DISCIPLINA**
+
+| <u>id_disciplina</u> | nome_disciplina | carga_horaria | id_curso |
+|---|---|---|---|
+| | | | FK → CURSO.id_curso |
+
+
+**TURMA**
+
+| <u>id_turma</u> | codigo_turma | semestre_letivo | sala | horario | id_disciplina |
+|---|---|---|---|---|---|
+| | | | | | FK → DISCIPLINA.id_disciplina |
+
+
+**CURSA**
+
+| <u>id_estudante</u> | <u>id_turma</u> | situacao_matricula |
+|---|---|---|
+| FK → ESTUDANTE.id_usuario | FK → TURMA.id_turma | |
+
+
+**MINISTRA**
+
+| <u>id_docente</u> | <u>id_turma</u> | funcao |
+|---|---|---|
+| FK → DOCENTE.id_usuario | FK → TURMA.id_turma | |
+
+
+**PUBLICACAO**
+
+| <u>id_publicacao</u> | titulo | mensagem | tipo_publicacao | data_postagem | prioridade | id_emissor | id_curso | id_turma |
+|---|---|---|---|---|---|---|---|---|
+| | | | | | | FK → USUARIO.id_usuario | FK → CURSO.id_curso | FK → TURMA.id_turma |
+
+
+**VISUALIZA**
+
+| <u>id_estudante</u> | <u>id_publicacao</u> | data_hora_leitura | confirmado |
+|---|---|---|---|
+| FK → ESTUDANTE.id_usuario | FK → PUBLICACAO.id_publicacao | | |
+
+
+**ENTREGAVEL**
+
+| <u>id_entregavel</u> | titulo | descricao | tipo_entregavel | data_postagem | data_limite | id_turma | id_docente |
+|---|---|---|---|---|---|---|---|
+| | | | | | | FK → TURMA.id_turma | FK → DOCENTE.id_usuario |
+
+
+**SUBMETE**
+
+| <u>id_estudante</u> | <u>id_entregavel</u> | data_envio | url_submissao | status_entrega | nota |
+|---|---|---|---|---|---|
+| FK → ESTUDANTE.id_usuario | FK → ENTREGAVEL.id_entregavel | | | | |
+
+
+**DUVIDA**
+
+| <u>id_duvida</u> | titulo_duvida | pergunta | data_pergunta | resposta | data_resposta | status | id_estudante | id_turma | id_docente_resposta |
+|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | FK → ESTUDANTE.id_usuario | FK → TURMA.id_turma | FK → DOCENTE.id_usuario |
+
+
+**ANEXO**
+
+| <u>id_publicacao</u> | <u>numero_sequencial</u> | nome_arquivo | tipo_arquivo | url_arquivo | data_upload |
+|---|---|---|---|---|---|
+| FK → PUBLICACAO.id_publicacao | | | | | |
+
 ### 4.2. Justificativa da Estratégia de Mapeamento (Entidade Fraca / Hierarquia)
 
 Na conversão do MER para o DER, convertemos a entidade fraca `ANEXO` em uma tabela com chave primária composta por `id_publicacao` e `numero_sequencial`, utilizando o identificador da publicação também como chave estrangeira. Também convertemos o atributo multivalorado `telefone_contato`, de `SETOR_INSTITUCIONAL`, em uma tabela própria (`SETOR_TELEFONE`), para que um setor possua vários telefones.

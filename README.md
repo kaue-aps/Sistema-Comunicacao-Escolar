@@ -53,7 +53,7 @@ Toda a especificação técnica, diagramas, esquema relacional, normalização, 
 
 | Nome Completo | GitHub | Principais Responsabilidades |
 | :--- | :--- | :--- |
-| Alysson Davi Sampaio Silva | [@AlyssonDaviss](https://github.com/AlyssonDaviss) | Mapeamento Relacional, Verificação de Coerência (MER-DER) e Consultas |
-| Emanuel Hilley Alves Oliveira | [@emanuelhilley](https://github.com/emanuelhilley) | Normalização (1FN–3FN) e Revisão Final do `tp1/modelagem.md` |
-| Kauê Aparecido de Oliveira Silva | [@kaue-aps](https://github.com/kaue-aps) | Requisitos, MER e Gestão do Repositório |
-| Miguel Macêdo Ferreira | [@MiguelMF0435](https://github.com/MiguelMF0435) | Diagrama (DER), Amostra de Dados |
+| Alysson Davi Sampaio Silva | [@AlyssonDaviss](https://github.com/AlyssonDaviss) | Esquema Relacional, Diagrama DER, e Consultas em Linguagem Natural |
+| Emanuel Hilley Alves Oliveira | [@emanuelhilley](https://github.com/emanuelhilley) | Identificação das DFs, Normalização (1FN–3FN) e Revisão Final do `tp1/modelagem.md` |
+| Kauê Aparecido de Oliveira Silva | [@kaue-aps](https://github.com/kaue-aps) | Requisitos, MER textual, Verificação de Coerência (MER-DER) e Gestão do Repositório |
+| Miguel Macêdo Ferreira | [@MiguelMF0435](https://github.com/MiguelMF0435) | Diagrama (MER) e Amostra Mínima de Dados |

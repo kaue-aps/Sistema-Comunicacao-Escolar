@@ -175,6 +175,14 @@ Considere uma relação inicial não normalizada chamada **`REGISTRO_SUBMISSAO_B
   
 ---
 
+#### Conclusão e Observações sobre Redundâncias Controladas
+
+* **Verificação geral:** nas tabelas que levantamos na Seção 5.1, todo determinante é chave primária ou chave candidata (`email_institucional`, `matricula_discente`, `matricula_funcional`, `sigla_setor` e a chave natural de `TURMA`), e os demais atributos dependem só da chave inteira. Ou seja, o nosso esquema relacional está em **3FN**.
+* **`PUBLICACAO.id_curso` e `PUBLICACAO.id_turma`:** pela RN04, uma publicação é voltada para um curso (comunicados institucionais) **ou** para uma turma (materiais e avisos de aula). Como um campo não é preenchido para "deduzir" o outro, não existe dependência transitiva aqui.
+* **Atributos derivados:** dá para saber o `DUVIDA.status` olhando se existe `resposta`, e o `SUBMETE.status_entrega` comparando `data_envio` com `ENTREGAVEL.data_limite`. Como essas dependências passam por tabelas diferentes, a 3FN não é violada. Mantivemos esses campos de propósito, porque deixam as consultas mais simples (por exemplo, listar dúvidas abertas ou entregas atrasadas) sem precisar calcular tudo a cada leitura.
+
+---
+
 ## 6. Amostra Mínima de Dados
 <!-- Responsável: Integrante 3 -->
 

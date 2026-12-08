@@ -142,6 +142,37 @@ Considere uma relação inicial não normalizada chamada **`REGISTRO_SUBMISSAO_B
 * **Atualização:** alterar o `nome_curso` ou o `titulo_entregavel` exige atualizar todas as linhas em que eles se repetem; se alguma for esquecida, os dados ficam inconsistentes.
 * **Remoção:** apagar a única submissão de um entregável elimina também os dados do entregável e da turma.
  
+ ---
+ 
+##### Passo 1 — Primeira Forma Normal (1FN)
+ 
+* **Verificação:** todos os atributos da relação são atômicos e a chave primária `(id_estudante, id_entregavel)` está definida, sem grupos repetitivos. Portanto, a relação **já se encontra em 1FN**, sem necessidade de decomposição neste passo.
+* **Observação:** o tratamento de um atributo multivalorado (violação da 1FN) está demonstrado no Cenário 1, com `telefone_contato`.
+ 
+##### Passo 2 — Segunda Forma Normal (2FN)
+ 
+* **Violação:** a relação possui chave primária composta `(id_estudante, id_entregavel)` e vários atributos não-chave dependem de **apenas uma parte** da chave (dependências parciais):
+  * Dependem só de `id_estudante`: `matricula_discente`, `id_curso`, `nome_curso` (DF2 e DF3).
+  * Dependem só de `id_entregavel`: `titulo_entregavel`, `data_limite`, `id_turma`, `semestre_letivo`, `id_disciplina`, `nome_disciplina`, `id_docente` (DF4, DF5 e DF6).
+* **Correção:** cada grupo é movido para uma relação cuja chave é exatamente o determinante parcial:
+  * **`ESTUDANTE_R`** (**`id_estudante`**, `matricula_discente`, `id_curso`, `nome_curso`)
+  * **`ENTREGAVEL_R`** (**`id_entregavel`**, `titulo_entregavel`, `data_limite`, `id_turma`, `semestre_letivo`, `id_disciplina`, `nome_disciplina`, `id_docente`)
+  * **`SUBMETE`** (**`id_estudante`**, **`id_entregavel`**, `data_envio`, `url_submissao`, `status_entrega`, `nota`)
+ 
+##### Passo 3 — Terceira Forma Normal (3FN)
+ 
+* **Violação:** há dependências transitivas, em que um atributo não-chave determina outro atributo não-chave:
+  * Em `ESTUDANTE_R`: `id_estudante` → `id_curso` → `nome_curso` (DF2 e DF3).
+  * Em `ENTREGAVEL_R`: `id_entregavel` → `id_turma` → `semestre_letivo`, `id_disciplina` (DF4 e DF5) e `id_turma` → `id_disciplina` → `nome_disciplina` (DF5 e DF6).
+  * `SUBMETE` já está em 3FN: todos os seus atributos não-chave dependem da chave completa e apenas dela.
+* **Correção:** cada dependência transitiva é isolada em sua própria relação:
+  * **`ESTUDANTE`** (**`id_estudante`**, `matricula_discente`, `id_curso` *(FK)*)
+  * **`CURSO`** (**`id_curso`**, `nome_curso`)
+  * **`ENTREGAVEL`** (**`id_entregavel`**, `titulo_entregavel`, `data_limite`, `id_turma` *(FK)*, `id_docente` *(FK)*)
+  * **`TURMA`** (**`id_turma`**, `semestre_letivo`, `id_disciplina` *(FK)*)
+  * **`DISCIPLINA`** (**`id_disciplina`**, `nome_disciplina`)
+  * **`SUBMETE`** (**`id_estudante`** *(FK)*, **`id_entregavel`** *(FK)*, `data_envio`, `url_submissao`, `status_entrega`, `nota`)
+  
 ---
 
 ## 6. Amostra Mínima de Dados

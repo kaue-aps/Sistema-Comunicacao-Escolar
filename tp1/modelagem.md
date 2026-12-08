@@ -159,6 +159,8 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 
 ### 3.1. Diagrama ([Notação Chen / Crow's Foot])
 
+![Diagrama mer](diagrama_DER.png)
+
 ### 3.2. Checklist de Coerência MER ↔ DER
 
 ## 1. Complexidade mínima
@@ -186,7 +188,6 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 <!-- Responsável: Integrante 3 -->
 
 ### 4.1. Mapeamento das Tabelas, Colunas e Chaves (PK/FK)
-![Diagrama mer](diagrama_DER.png)
 
 ### 4.2. Justificativa da Estratégia de Mapeamento (Entidade Fraca / Hierarquia)
 

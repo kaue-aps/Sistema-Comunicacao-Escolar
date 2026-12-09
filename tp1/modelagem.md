@@ -153,7 +153,13 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
    * **Justificativa Conceitual:** Um arquivo anexo (como um slide de aula ou PDF de comunicado) não possui existência autônoma fora da publicação que o originou; caso a publicação seja removida, todos os seus anexos são eliminados em cascata.
 
 ---
-
+### 2.4 Modelagem ER (Notação Chen)
+![Diagrama MER](diagrama_MER.jpg)
+* Vermelho: Entidade fraca e seu relacionamento identificador
+* Amarelo: Relacionamentos sem atributos
+* Verde: Relacionamentos com atributos
+* Azul: Entidades fortes
+---
 ## 3. Diagrama Entidade-Relacionamento (DER)
 <!-- Responsável: Integrante 2 -->
 

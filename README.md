@@ -57,3 +57,5 @@ Toda a especificação técnica, diagramas, esquema relacional, normalização, 
 | Emanuel Hilley Alves Oliveira | [@emanuelhilley](https://github.com/emanuelhilley) | Identificação das DFs, Normalização (1FN–3FN) e Revisão Final do `tp1/modelagem.md` |
 | Kauê Aparecido de Oliveira Silva | [@kaue-aps](https://github.com/kaue-aps) | Requisitos, MER textual, Verificação de Coerência (MER-DER) e Gestão do Repositório |
 | Miguel Macêdo Ferreira | [@MiguelMF0435](https://github.com/MiguelMF0435) | Diagrama (MER) e Amostra Mínima de Dados |
+
+A realização dos trabalhos inicialmente foi realizada em branches separadas, uma para cada integrante, buscando evitar conflitos ao editar o mesmo arquivo. Buscou-se evitar a edição das branches que não pertenciam ao integrante, exceto na etapa final do projeto, quando foram necessários ajustes pontuais pelo membro Kauê para posterior integração na `main branch`

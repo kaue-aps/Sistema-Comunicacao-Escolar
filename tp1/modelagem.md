@@ -6,17 +6,57 @@
 ## Sumário
 
 1. [Especificação dos Requisitos e Modelo Conceitual](#1-especificação-dos-requisitos-e-modelo-conceitual)
-2. [Modelo Entidade-Relacionamento (MER)](#2-modelo-entidade-relacionamento-mer)                           
-3. [Diagrama Entidade-Relacionamento (DER)](#3-diagrama-entidade-relacionamento-der)                       
-4. [Esquema Relacional](#4-esquema-relacional)                                                             
-5. [Normalização (1FN → 2FN → 3FN)](#5-normalização-1fn--2fn--3fn)                                        
-6. [Amostra Mínima de Dados](#6-amostra-mínima-de-dados)                                                   
-7. [Consultas em Linguagem Natural](#7-consultas-em-linguagem-natural)                                     
+   
+   1.1. [Descrição do Minimundo e Regras de Negócio](#11-descrição-do-minimundo-e-regras-de-negócio)
+   
+   1.2. [Mapa do Domínio](#12-mapa-do-domínio)
+
+   1.3. [Requisitos Funcionais de Dados](#13-requisitos-funcionais-de-dados)
+
+2. [Modelo Entidade-Relacionamento (MER)](#2-modelo-entidade-relacionamento-mer)
+   
+   2.1. [Entidades e Atributos](#21-entidades-e-atributos)
+   
+   2.2. [Relacionamentos, Cardinalidades e Papéis](#22-relacionamentos-cardinalidades-e-papéis)
+   
+   2.3. [Entidade Fraca e Hierarquia](#23-entidade-fraca-e-hierarquia-generalizaçãoespecialização)
+   
+   2.4. [Modelagem ER (Notação Chen)](#24-modelagem-er-notação-chen)
+
+3. [Diagrama Entidade-Relacionamento (DER)](#3-diagrama-entidade-relacionamento-der)
+   
+   3.1. [Diagrama (Crow's Foot)](#31-diagrama-notação-crows-foot)
+   
+   3.2. [Checklist de Coerência MER ↔ DER](#32-checklist-de-coerência-mer--der)
+
+4. [Esquema Relacional](#4-esquema-relacional)
+   
+   4.1. [Mapeamento das Tabelas, Colunas e Chaves (PK/FK)](#41-mapeamento-das-tabelas-colunas-e-chaves-pkfk)
+   
+   4.2. [Justificativa da Estratégia de Mapeamento](#42-justificativa-da-estratégia-de-mapeamento-entidade-fraca--hierarquia)
+
+5. [Normalização (1FN → 2FN → 3FN)](#5-normalização-1fn--2fn--3fn)
+   
+   5.1. [Levantamento das Dependências Funcionais (DFs)](#51-levantamento-das-dependências-funcionais-dfs)
+   
+   5.2. [Aplicação e Justificativa (1FN, 2FN e 3FN)](#52-aplicação-e-justificativa-1fn-2fn-e-3fn)
+   
+   5.3. [Conformidade Geral com a Terceira Forma Normal (3FN)](#53-conformidade-geral-com-a-terceira-forma-normal-3fn)
+
+6. [Amostra Mínima de Dados](#6-amostra-mínima-de-dados)
+    
+   6.1. [Instâncias das Tabelas](#61-instâncias-das-tabelas-5-a-10-tuplas-relevantes)
+
+7. [Consultas em Linguagem Natural](#7-consultas-em-linguagem-natural)
+    
+   7.1. [Perguntas de Negócio Respondidas pelo Banco](#71-perguntas-de-negócio-respondidas-pelo-banco-3-a-5-consultas)                                     
 
 
 ---
 
 ## 1. Especificação dos Requisitos e Modelo Conceitual
+
+> [Ir para próxima seção](#2-modelo-entidade-relacionamento-mer)
 
 ### 1.1. Descrição do Minimundo e Regras de Negócio
 
@@ -71,6 +111,8 @@ flowchart TB
 ---
 
 ## 2. Modelo Entidade-Relacionamento (MER)
+
+> [Ir para próxima seção](#3-diagrama-entidade-relacionamento-der) - [Voltar para seção anterior](#1-especificação-dos-requisitos-e-modelo-conceitual)
 
 ### 2.1. Entidades e Atributos
 
@@ -184,25 +226,27 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 ---
 ## 3. Diagrama Entidade-Relacionamento (DER)
 
+> [Ir para próxima seção](#4-esquema-relacional) - [Voltar para seção anterior](#2-modelo-entidade-relacionamento-mer)
+
 ### 3.1. Diagrama (Notação Crow's Foot)
 
 ![Diagrama mer](diagrama_DER.png)
 
 ### 3.2. Checklist de Coerência MER ↔ DER
 
-## 1. Complexidade mínima
+#### 1. Complexidade mínima
 - [x] Possui pelo menos 8 entidades (11 entidades conceituais e  16 tabelas relacionais).
 - [x] Possui pelo menos 2 relacionamentos N:M (`CURSA`, `MINISTRA`, `VISUALIZA` e `SUBMETE`).
 - [x] Possui entidade fraca (`ANEXO`, com chave parcial `numero_sequencial`).
 - [x] Possui hierarquia de especialização (`USUARIO` → `ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL`).
 - [x] Estratégias de mapeamento definidas: entidade fraca com chave composta; e especialização com tabelas próprias, compartilhando a PK/FK de `USUARIO`.
 
-## 2. Coerência MER ↔ DER
+#### 2. Coerência MER ↔ DER
 - [x] As entidades do MER possuem correspondência no DER.
 - [x] Os relacionamentos do MER foram representados no DER por FKs ou tabelas associativas.
 - [x] Os atributos e identificadores foram preservados na conversão.
 
-## 3. Conversão completa
+#### 3. Conversão completa
 - [x] Todas as entidades possuem tabelas correspondentes.
 - [x] Todas as tabelas possuem chaves primárias (PK).
 - [x] Os relacionamentos 1:N possuem chaves estrangeiras (FK).
@@ -212,6 +256,8 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 ---
 
 ## 4. Esquema Relacional
+
+> [Ir para próxima seção](#5-normalização-1fn--2fn--3fn) - [Voltar para seção anterior](#3-diagrama-entidade-relacionamento-der)
 
 ### 4.1. Mapeamento das Tabelas, Colunas e Chaves (PK/FK)
 
@@ -336,6 +382,8 @@ Nos relacionamentos 1:N, representamos por chaves estrangeiras, enquanto os rela
 ---
 
 ## 5. Normalização (1FN → 2FN → 3FN)
+
+> [Ir para próxima seção](#6-amostra-mínima-de-dados) - [Voltar para seção anterior](#4-esquema-relacional)
 
 ### 5.1. Levantamento das Dependências Funcionais (DFs)
 
@@ -472,6 +520,8 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 ---
 
 ## 6. Amostra Mínima de Dados
+
+> [Ir para próxima seção](#7-consultas-em-linguagem-natural) - [Voltar para seção anterior](#5-normalização-1fn--2fn--3fn)
 
 ### 6.1. Instâncias das Tabelas (5 a 10 tuplas relevantes)
 
@@ -659,6 +709,8 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 ---
 
 ## 7. Consultas em Linguagem Natural
+
+> [Voltar para seção anterior](#6-amostra-mínima-de-dados)
 
 ### 7.1. Perguntas de Negócio Respondidas pelo Banco (3 a 5 consultas)
 

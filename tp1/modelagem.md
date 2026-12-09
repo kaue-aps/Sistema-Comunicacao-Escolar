@@ -5,29 +5,28 @@
 
 ## Sumário
 
-1. [Especificação dos Requisitos e Modelo Conceitual](#1-especificação-dos-requisitos-e-modelo-conceitual) <!-- (Kauê Aparecido de Oliveira Silva) -->
-2. [Modelo Entidade-Relacionamento (MER)](#2-modelo-entidade-relacionamento-mer)                           <!-- (Kauê Aparecido de Oliveira Silva) -->
-3. [Diagrama Entidade-Relacionamento (DER)](#3-diagrama-entidade-relacionamento-der)                       <!-- (Miguel Macêdo Ferreira) -->
-4. [Esquema Relacional](#4-esquema-relacional)                                                             <!-- (Alysson Davi Sampaio Silva) -->
-5. [Normalização (1FN → 2FN → 3FN)](#5-normalização-1fn--2fn--3fn)                                         <!-- (Emanuel Hilley Alves Oliveira) -->
-6. [Amostra Mínima de Dados](#6-amostra-mínima-de-dados)                                                   <!-- (Alysson Davi Sampaio Silva) -->
-7. [Consultas em Linguagem Natural](#7-consultas-em-linguagem-natural)                                     <!-- (Miguel Macêdo Ferreira) -->
+1. [Especificação dos Requisitos e Modelo Conceitual](#1-especificação-dos-requisitos-e-modelo-conceitual)
+2. [Modelo Entidade-Relacionamento (MER)](#2-modelo-entidade-relacionamento-mer)                           
+3. [Diagrama Entidade-Relacionamento (DER)](#3-diagrama-entidade-relacionamento-der)                       
+4. [Esquema Relacional](#4-esquema-relacional)                                                             
+5. [Normalização (1FN → 2FN → 3FN)](#5-normalização-1fn--2fn--3fn)                                        
+6. [Amostra Mínima de Dados](#6-amostra-mínima-de-dados)                                                   
+7. [Consultas em Linguagem Natural](#7-consultas-em-linguagem-natural)                                     
 
 
 ---
 
 ## 1. Especificação dos Requisitos e Modelo Conceitual
-<!-- Responsável: Integrante 1 (Modelo Conceitual) & Integrante 4 (Requisitos) -->
 
 ### 1.1. Descrição do Minimundo e Regras de Negócio
 
-Em instituições de ensino, a comunicação entre estudantes, docentes e setores administrativos costuma ocorrer de forma fragmentada por meio de múltiplos canais informais e formais (e-mails, grupos de WhatsApp, redes sociais como Instagram, murais e ambientes virtuais distintos). Como consequência dessa dispersão, estudantes frequentemente perdem prazos de entrega de trabalhos, deixam de acessar materiais de aula ou desconhecem alterações importantes na rotina acadêmica (como mudanças de sala ou cancelamentos de aula), enquanto docentes e coordenações precisam repetir as mesmas orientações diversas vezes.
+Em instituições de ensino, a comunicação entre estudantes, docentes e setores administrativos costuma ocorrer de forma fragmentada por meio de **múltiplos canais informais e formais** (e-mails, grupos de WhatsApp, redes sociais como Instagram, murais e ambientes virtuais distintos). Como consequência dessa dispersão, estudantes frequentemente perdem prazos de entrega de trabalhos, deixam de acessar materiais de aula ou desconhecem alterações importantes na rotina acadêmica (como mudanças de sala ou cancelamentos de aula), enquanto docentes e coordenações precisam repetir as mesmas orientações diversas vezes.
 
 O sistema proposto visa centralizar e padronizar a comunicação institucional e acadêmica, oferecendo um canal oficial unificado para divulgação de comunicados, materiais de aula, prazos de entregáveis e esclarecimento público de dúvidas por turma.
 
 **Principais Regras de Negócio (RN):**
 * **RN01 — Perfis de Usuários:** Todo usuário possui um e-mail institucional único e pertence a exatamente uma das três categorias: Estudante, Docente ou Setor Institucional (ex.: Coordenação de Curso, Centro Acadêmico, Direção/Administração).
-* **RN02 — Estrutura Acadêmica:** Cada Centro Acadêmico (unidade acadêmica) vincula diversos Cursos, e cada Curso possui diversas Disciplinas em sua estrutura curricular.
+* **RN02 — Estrutura Acadêmica:** Cada Centro Acadêmico vincula diversos Cursos, e cada Curso possui diversas Disciplinas em sua estrutura curricular.
 * **RN03 — Turmas Semestrais:** Uma Disciplina pode ser ofertada em diferentes Turmas a cada semestre letivo, podendo ser ministrada por um ou mais Docentes e cursada por vários Estudantes matriculados.
 * **RN04 — Publicações Oficiais e Materiais:** Docentes e Setores Institucionais publicam conteúdos classificados como *Comunicado Oficial*, *Alteração de Rotina* ou *Material de Aula*. Publicações de setores têm alcance institucional ou por curso, enquanto materiais e avisos de aula são direcionados a uma Turma específica.
 * **RN05 — Confirmação de Leitura:** Para combater a desinformação sobre avisos críticos e alterações de rotina, o sistema registra quando cada Estudante visualiza/confirma a leitura de uma Publicação.
@@ -35,7 +34,32 @@ O sistema proposto visa centralizar e padronizar a comunicação institucional e
 * **RN07 — Central de Dúvidas Compartilhadas:** Estudantes podem registrar Dúvidas vinculadas a uma Turma; uma vez respondida pelo Docente responsável, a dúvida e sua resposta ficam visíveis para todos os alunos da turma, evitando perguntas repetidas.
 * **RN08 — Anexos Dependentes:** Toda Publicação pode conter um ou mais Anexos (PDFs, slides, listas de exercícios), os quais dependem integralmente da existência da publicação correspondente.
 
-### 1.2. Requisitos Funcionais de Dados
+### 1.2. Mapa do domínio
+
+```mermaid
+flowchart TB
+    subgraph Pessoas
+        USUARIO
+        ESTUDANTE
+        DOCENTE
+        SETOR_INSTITUCIONAL
+    end
+
+    subgraph Estrutura_Academica["Estrutura acadêmica"]
+        CURSO
+        DISCIPLINA
+        TURMA
+    end
+
+    subgraph Comunicacao["Comunicação e Atividades"]
+        PUBLICACAO
+        ANEXO
+        ENTREGAVEL
+        DUVIDA
+    end
+```
+
+### 1.3. Requisitos Funcionais de Dados
 
 * **RF01:** Gerenciar o cadastro unificado de usuários da instituição (Estudantes, Docentes e Setores Institucionais).
 * **RF02:** Manter a estrutura organizacional (Centros Acadêmicos, Cursos, Disciplinas e Turmas).
@@ -47,7 +71,6 @@ O sistema proposto visa centralizar e padronizar a comunicação institucional e
 ---
 
 ## 2. Modelo Entidade-Relacionamento (MER)
-<!-- Responsável: Integrante 1 -->
 
 ### 2.1. Entidades e Atributos
 
@@ -66,7 +89,7 @@ O modelo conceitual possui **11 entidades** (superando o mínimo obrigatório de
    * `matricula_funcional` (único)
    * `area_atuacao`
 4. **`SETOR_INSTITUCIONAL` (Subclasse de `USUARIO`):**
-   * `sigla_setor` (único — ex.: COORD-ES, DIR-CCT, CA-COMP)
+   * `sigla_setor` (único)
    * `tipo_setor` (Administração, Coordenação de Curso, Centro Acadêmico, Reitoria)
    * `telefone_contato` *(multivalorado)*
 5. **`CURSO`:**
@@ -80,7 +103,7 @@ O modelo conceitual possui **11 entidades** (superando o mínimo obrigatório de
    * `carga_horaria`
 7. **`TURMA`:**
    * **<u>`id_turma`</u>** (identificador único)
-   * `codigo_turma` (ex.: `T01`)
+   * `codigo_turma` 
    * `semestre_letivo` (ex.: `2026.2`)
    * `sala`
    * `horario`
@@ -146,7 +169,6 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 1. **Hierarquia (`USUARIO` ---> `ESTUDANTE`, `DOCENTE`, `SETOR_INSTITUCIONAL`):**
    * **Restrições Semânticas:** Especialização **Total** (`t`) e **Disjunta** (`d`). Todo usuário cadastrado na plataforma deve obrigatoriamente pertencer a uma das três categorias, e cada conta institucional corresponde a apenas um perfil específico (setores como Coordenação de Curso ou Centro Acadêmico possuem contas próprias separadas das contas pessoais dos docentes/alunos).
    * **Justificativa Conceitual:** Evita duplicar atributos comuns (`nome`, `email_institucional`) e centraliza a emissão de `PUBLICACAO` em uma única entidade (`USUARIO`), evitando que cinco entidades diferentes precisem se ligar individualmente a `PUBLICACAO`.
-   * *(Nota para o Esquema Relacional — Seção 4: Recomenda-se o mapeamento por **Tabela por Subclasse**, criando uma tabela base `USUARIO` e tabelas específicas para `ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL` conectadas via PK/FK, evitando campos nulos).*
 
 2. **Entidade Fraca (`ANEXO` dependente de `PUBLICACAO`):**
    * **Identificação:** `ANEXO` não possui identificador global próprio; sua identificação ocorre pela composição da chave primária da entidade proprietária (`PUBLICACAO.id_publicacao`) com sua **chave parcial** (`numero_sequencial`: 1, 2, 3... dentro da respectiva publicação).
@@ -161,20 +183,19 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 * Azul: Entidades fortes
 ---
 ## 3. Diagrama Entidade-Relacionamento (DER)
-<!-- Responsável: Integrante 2 -->
 
-### 3.1. Diagrama ([Notação Chen / Crow's Foot])
+### 3.1. Diagrama (Notação Crow's Foot)
 
 ![Diagrama mer](diagrama_DER.png)
 
 ### 3.2. Checklist de Coerência MER ↔ DER
 
 ## 1. Complexidade mínima
-- [x] Possui pelo menos 8 entidades (16 entidades/tabelas).
+- [x] Possui pelo menos 8 entidades (11 entidades conceituais e  16 tabelas relacionais).
 - [x] Possui pelo menos 2 relacionamentos N:M (`CURSA`, `MINISTRA`, `VISUALIZA` e `SUBMETE`).
 - [x] Possui entidade fraca (`ANEXO`, com chave parcial `numero_sequencial`).
 - [x] Possui hierarquia de especialização (`USUARIO` → `ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL`).
-- [x] Estratégias de mapeamento definidas: entidade fraca com chave composta e especialização com tabelas próprias, compartilhando a PK/FK de `USUARIO`.
+- [x] Estratégias de mapeamento definidas: entidade fraca com chave composta; e especialização com tabelas próprias, compartilhando a PK/FK de `USUARIO`.
 
 ## 2. Coerência MER ↔ DER
 - [x] As entidades do MER possuem correspondência no DER.
@@ -191,7 +212,6 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 ---
 
 ## 4. Esquema Relacional
-<!-- Responsável: Integrante 3 -->
 
 ### 4.1. Mapeamento das Tabelas, Colunas e Chaves (PK/FK)
 
@@ -316,7 +336,6 @@ Nos relacionamentos 1:N, representamos por chaves estrangeiras, enquanto os rela
 ---
 
 ## 5. Normalização (1FN → 2FN → 3FN)
-<!-- Responsável: Integrante 4 -->
 
 ### 5.1. Levantamento das Dependências Funcionais (DFs)
 
@@ -453,12 +472,10 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 ---
 
 ## 6. Amostra Mínima de Dados
-<!-- Responsável: Integrante 3 -->
-
 
 ### 6.1. Instâncias das Tabelas (5 a 10 tuplas relevantes)
 
-## 1. USUARIO
+#### 1. USUARIO
 
 | id_usuario (PK) | nome | email_institucional | data_cadastro |
 |---|---|---|---|
@@ -478,7 +495,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 14 | Diretoria de Tecnologia | dti@universidade.edu.br | 2026-01-30 |
 | 15 | Pró-Reitoria de Graduação | prograd@universidade.edu.br | 2026-01-31 |
 
-## 2. ESTUDANTE
+#### 2. ESTUDANTE
 
 | id_usuario (PK/FK) | matricula_discente | data_nascimento | semestre_ingresso | id_curso (FK) |
 |---|---|---|---|---|
@@ -488,7 +505,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | 202610004 | 2003-05-17 | 2026.1 | 1 |
 | 5 | 202610005 | 2004-09-30 | 2026.1 | 2 |
 
-## 3. DOCENTE
+#### 3. DOCENTE
 
 | id_usuario (PK/FK) | matricula_funcional | area_atuacao |
 |---|---|---|
@@ -498,7 +515,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 9 | DOC004 | Matemática Aplicada |
 | 10 | DOC005 | Sistemas de Informação |
 
-## 4. SETOR_INSTITUCIONAL
+#### 4. SETOR_INSTITUCIONAL
 
 | id_usuario (PK/FK) | sigla_setor | tipo_setor |
 |---|---|---|
@@ -508,7 +525,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 14 | DTI | Tecnológico |
 | 15 | PROGRAD | Administrativo |
 
-## 5. SETOR_TELEFONE
+#### 5. SETOR_TELEFONE
 
 | id_setor (PK/FK) | telefone_contato (PK) |
 |---|---|
@@ -518,7 +535,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 14 | (88) 3102-1004 |
 | 15 | (88) 3102-1005 |
 
-## 6. CURSO
+#### 6. CURSO
 
 | id_curso (PK) | nome_curso | turno | carga_horaria_total | id_setor (FK) |
 |---|---|---|---|---|
@@ -528,7 +545,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | Sistemas de Informação | Integral | 3000 | 12 |
 | 5 | Engenharia Elétrica | Integral | 3600 | 13 |
 
-## 7. DISCIPLINA
+#### 7. DISCIPLINA
 
 | id_disciplina (PK) | nome_disciplina | carga_horaria | id_curso (FK) |
 |---|---|---|---|
@@ -538,7 +555,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | Gestão Empresarial | 60 | 3 |
 | 5 | Redes de Computadores | 80 | 4 |
 
-## 8. TURMA
+#### 8. TURMA
 
 | id_turma (PK) | codigo_turma | semestre_letivo | sala | horario | id_disciplina (FK) |
 |---|---|---|---|---|---|
@@ -548,7 +565,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | ADM-2026A | 2026.1 | C201 | Ter/Qui 19:00 | 4 |
 | 5 | SI-2026A | 2026.1 | B104 | Sex 19:00 | 5 |
 
-## 9. CURSA
+#### 9. CURSA
 
 | id_estudante (PK/FK) | id_turma (PK/FK) | situacao_matricula |
 |---|---|---|
@@ -558,7 +575,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | 3 | Ativa |
 | 5 | 5 | Trancada |
 
-## 10. MINISTRA
+#### 10. MINISTRA
 
 | id_docente (PK/FK) | id_turma (PK/FK) | funcao |
 |---|---|---|
@@ -568,7 +585,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 9 | 4 | Professor titular |
 | 10 | 5 | Professor titular |
 
-## 11. PUBLICACAO
+#### 11. PUBLICACAO
 
 | id_publicacao (PK) | titulo | mensagem | tipo_publicacao | data_postagem | prioridade | id_emissor (FK) | id_curso (FK) | id_turma (FK) |
 |---|---|---|---|---|---|---|---|---|
@@ -578,7 +595,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | Palestra de Gestão | Palestra sobre empreendedorismo na sexta-feira. | Evento | 2026-02-13 | Baixa | 9 | 3 | 4 |
 | 5 | Material de Redes | Novo material disponível para consulta. | Material | 2026-02-14 | Média | 10 | 4 | 5 |
 
-## 12. VISUALIZA
+#### 12. VISUALIZA
 
 | id_estudante (PK/FK) | id_publicacao (PK/FK) | data_hora_leitura | confirmado |
 |---|---|---|---|
@@ -588,7 +605,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | 4 | 2026-02-13 18:00:00 | Sim |
 | 5 | 5 | 2026-02-14 09:45:00 | Não |
 
-## 13. ENTREGAVEL
+#### 13. ENTREGAVEL
 
 | id_entregavel (PK) | titulo | descricao | tipo_entregavel | data_postagem | data_limite | id_turma (FK) | id_docente (FK) |
 |---|---|---|---|---|---|---|---|
@@ -598,7 +615,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | Plano de Negócios | Elaborar um plano de negócios. | Trabalho | 2026-02-13 | 2026-03-05 | 4 | 9 |
 | 5 | Trabalho de Redes | Pesquisar protocolos de comunicação. | Trabalho | 2026-02-14 | 2026-03-15 | 5 | 10 |
 
-## 14. SUBMETE
+#### 14. SUBMETE
 
 | id_estudante (PK/FK) | id_entregavel (PK/FK) | data_envio | url_submissao | status_entrega | nota |
 |---|---|---|---|---|---|
@@ -608,7 +625,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | 4 | 2026-03-04 | https://exemplo.edu.br/entregas/4 | Entregue | 9.5 |
 | 5 | 5 | NULL | NULL | Pendente | NULL |
 
-## 15. DUVIDA
+#### 15. DUVIDA
 
 | id_duvida (PK) | titulo_duvida | pergunta | data_pergunta | resposta | data_resposta | status | id_estudante (FK) | id_turma (FK) | id_docente_resposta (FK) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -618,7 +635,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 | 4 | Plano de negócios | Qual estrutura devemos utilizar? | 2026-02-20 | Utilize uma estrutura com análise de mercado. | 2026-02-21 | Respondida | 3 | 4 | 9 |
 | 5 | Protocolo TCP | Qual a diferença entre TCP e UDP? | 2026-02-22 | NULL | NULL | Pendente | 5 | 5 | NULL |
 
-## 16. ANEXO
+#### 16. ANEXO
 
 | id_publicacao (PK/FK) | numero_sequencial (PK) | nome_arquivo | tipo_arquivo | url_arquivo | data_upload |
 |---|---|---|---|---|---|
@@ -630,7 +647,7 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 
 ---
 
-## Observações sobre a integridade dos dados
+### Observações sobre a integridade dos dados
 
 1. **USUARIO:** possui 15 registros, sendo 5 estudantes, 5 docentes e 5 representantes de setores institucionais.
 2. **Especialização:** os registros das tabelas ESTUDANTE, DOCENTE e SETOR_INSTITUCIONAL referenciam corretamente usuários existentes.
@@ -642,7 +659,6 @@ As demais tabelas do Esquema Relacional (`USUARIO`, `DOCENTE`, `PUBLICACAO`, `AN
 ---
 
 ## 7. Consultas em Linguagem Natural
-<!-- Responsável: Integrante 2 -->
 
 ### 7.1. Perguntas de Negócio Respondidas pelo Banco (3 a 5 consultas)
 

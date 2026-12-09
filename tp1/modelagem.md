@@ -51,7 +51,7 @@ O sistema proposto visa centralizar e padronizar a comunicação institucional e
 
 ### 2.1. Entidades e Atributos
 
-O modelo conceitual possui **12 entidades** (superando o mínimo obrigatório de 8 entidades), detalhadas abaixo com seus identificadores (sublinhados/em negrito) e demais atributos:
+O modelo conceitual possui **11 entidades** (superando o mínimo obrigatório de 8 entidades), detalhadas abaixo com seus identificadores (sublinhados/em negrito) e demais atributos:
 
 1. **`USUARIO` (Superclasse / Generalização):**
    * **<u>`id_usuario`</u>** (identificador único)
@@ -117,7 +117,7 @@ O modelo conceitual possui **12 entidades** (superando o mínimo obrigatório de
 
 ### 2.2. Relacionamentos, Cardinalidades e Papéis
 
-A tabela a seguir apresenta os relacionamentos do modelo, contemplando **3 relacionamentos N:M** (acima do mínimo de 2 exigidos) e seus respectivos papéis:
+A tabela a seguir apresenta os relacionamentos do modelo, contemplando **4 relacionamentos N:M** (acima do mínimo de 2 exigidos) e seus respectivos papéis:
 
 | Relacionamento | Entidades Envolvidas | Cardinalidade | Papéis / Observações e Atributos do Relacionamento |
 | :--- | :--- | :---: | :--- |
@@ -164,7 +164,7 @@ Para atender aos requisitos de expressividade conceitual do projeto e eliminar r
 ### 3.2. Checklist de Coerência MER ↔ DER
 
 ## 1. Complexidade mínima
-- [x] Possui pelo menos 8 entidades (17 entidades/tabelas).
+- [x] Possui pelo menos 8 entidades (16 entidades/tabelas).
 - [x] Possui pelo menos 2 relacionamentos N:M (`CURSA`, `MINISTRA`, `VISUALIZA` e `SUBMETE`).
 - [x] Possui entidade fraca (`ANEXO`, com chave parcial `numero_sequencial`).
 - [x] Possui hierarquia de especialização (`USUARIO` → `ESTUDANTE`, `DOCENTE` e `SETOR_INSTITUCIONAL`).
